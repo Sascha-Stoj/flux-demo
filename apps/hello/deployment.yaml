@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flux-hello
+  namespace: default
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: flux-hello
+  template:
+    metadata:
+      labels:
+        app: flux-hello
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.25
+        ports:
+        - containerPort: 80
